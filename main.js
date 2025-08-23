@@ -50,8 +50,21 @@ function noteclick(buttonid) {
     oscillator.frequency.setValueAtTime(demofreq, audioCtx.currentTime)
     gainNode.gain.setValueAtTime(20, audioCtx.currentTime)
     gainNode.gain.setValueAtTime(0, audioCtx.currentTime+0.4)
-    input.append(buttonid)
-    console.log(input)
+
+    if ((document.getElementById('noteinput').value) == (undefined)) {
+        document.getElementById('noteinput').value = buttonid
+    }
+    else {
+        document.getElementById('noteinput').value = document.getElementById('noteinput').value + buttonid
+    }
+    console.log(document.getElementById('noteinput').value)
+    document.getElementById("buttoninputtext").innerHTML = document.getElementById('noteinput').value;
+}
+
+
+function backspace(){
+    document.getElementById('noteinput').value  = (document.getElementById('noteinput').value ).slice(0, -1); 
+    document.getElementById("buttoninputtext").innerHTML = document.getElementById('noteinput').value;
 }
 
 

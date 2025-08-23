@@ -16,9 +16,6 @@
     </div>
 
     <div id="settings">
-        <input type="text" id="noteinput">
-        <label id="maninputlabel">Input your tune into the textbox, or click the note buttons below</label>
-        <button id="submit" onclick="handle()">Generate art!</button>
         <input type="color" id="color" value="#ff0000">
         <input type="range" min="1" max="70" value="35" id="vol_slider">
         <button id="record" onclick="toggle()">Start recording</button>
@@ -32,6 +29,12 @@
         <button class="notebutton" id="E" onclick="noteclick(this.id)">E</button>
         <button class="notebutton" id="F" onclick="noteclick(this.id)">F</button>
         <button class="notebutton" id="G" onclick="noteclick(this.id)">G</button>
+        <button class="notebutton" id="back" onclick="backspace()">Backspace</button>
+    </div>
+
+    <div id="noteinput">
+        <p id="buttoninputtext">Press buttons to enter notes!</p>
+        <button id="submit" onclick="handle()">Generate art!</button>
     </div>
 
     <script src="main.js"></script>
