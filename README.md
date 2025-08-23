@@ -8,3 +8,10 @@ The site can be accessed using GitHub Pages. To use the art generator, utilize t
 
 ## Motivation
 I love both mathematics (both abstract and applied) and music, so I decided that this project would teach me a lot about one of the many intersections between the two!
+
+## Challenges & Reflection
+Throughout working on this project, I struggled a lot with parsing elements by their ID using JavaScript, as there are a lot of different inputs in this project and it was difficult to keep track of when and where they should be referenced. I also struggled with initially understanding the concepts that were covered in the Oscillart tutorial, such as frequencies and how sinusoids model sound. I ended up learning a lot about JavaScript objects and events, specifically how to reference variables throughout a project and generate objects for different purposes.
+
+
+
+[![Athena Award Badge](https://img.shields.io/endpoint?url=https%3A%2F%2Faward.athena.hackclub.com%2Fapi%2Fbadge)](https://award.athena.hackclub.com?utm_source=readme)
