@@ -10,15 +10,25 @@
 
     <div id="welcome">Create Oscillart Here!</div>
 
-    <div id="canvasdiv">
-        <canvas id="canvas">
-        </canvas>
-    </div>
-
-    <div id="settings">
-        <input type="color" id="color" value="#ff0000">
-        <input type="range" min="1" max="70" value="35" id="vol_slider">
-        <button id="record" onclick="toggle()">Start recording</button>
+    <div id="action">
+        <div id="canvasdiv">
+            <canvas id="canvas">
+            </canvas>
+        </div>
+        <div id="settings">
+            <div class="setitem">
+                <input type="color" id="color" value="#ff0000">
+                <p>Color of Sine Waves</p>
+            </div>
+            <div class="setitem">
+                <input type="range" min="1" max="70" value="35" id="vol_slider" style="writing-mode: vertical-lr; direction: rtl">
+                <p>Volume of notes</p>
+            </div>
+            <div class="setitem">
+                <button id="record" onclick="toggle()">Start recording</button>
+                <p>Record your Oscillart</p>
+            </div>
+        </div>
     </div>
 
     <div id="button_container">
