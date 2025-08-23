@@ -1,15 +1,18 @@
-const input = document.getElementById('input');
-
+const input = document.getElementById('noteinput');
+const color_picker = document.getElementById('color');
+const volume = document.getElementById('vol_slider');
 
 //define canvas variables
 var canvas = document.getElementById("canvas");
 var ctx = canvas.getContext("2d");
 var width = ctx.canvas.width;
 var height = ctx.canvas.height;
-var reset = false
+var reset = false;
 
-var amplitude = 40;
-var interval = null
+var interval = null;
+
+var timepernote = 0;
+var len = 0;
 
 
 
@@ -31,9 +34,10 @@ gainNode.gain.value = 0;
 
 function frequency(pitch) {
     freq = pitch / 10000;
-    gainNode.gain.setValueAtTime(100, audioCtx.currentTime)
-    oscillator.frequency.setValueAtTime(pitch, audioCtx.currentTime)
-    gainNode.gain.setValueAtTime(0, audioCtx.currentTime + 1)
+    gainNode.gain.setValueAtTime(vol_slider.value, audioCtx.currentTime);
+    setting = setInterval(() => {gainNode.gain.value = vol_slider.value}, 1);
+    oscillator.frequency.setValueAtTime(pitch, audioCtx.currentTime);
+    setTimeout(() => { clearInterval(setting); gainNode.gain.value = 0; }, ((timepernote)-10));
 }
 
 function handle() {
@@ -42,6 +46,8 @@ function handle() {
     gainNode.gain.value = 0;
     var usernotes = String(input.value)
     var noteslist = []
+    len = usernotes.length;
+    timepernote = (6000 / len)
     for (i = 0; i < usernotes.length; i++) {
         // variable i iterates through list until final note. i allows for indexing with charat
         noteslist.push(notenames.get(usernotes.charAt(i)))
@@ -58,7 +64,7 @@ function handle() {
         } else {
             clearInterval(repeat)
         }
-    }, 1000)
+    }, timepernote)
     drawWave();
 }
 
@@ -77,7 +83,8 @@ notenames.set("B", 493.9);
 var counter = 0;
 
 function drawWave(){
-    if (reset){
+    clearInterval(interval);
+    if (reset == true){
         ctx.clearRect(0, 0, width, height);
         // clears everything inside of our canvas, so that we get rid of any past sine waves
         x = 0;
@@ -89,15 +96,19 @@ function drawWave(){
     }
     counter = 0;
     interval = setInterval(line, 20);
+    reset = false
 }
 
 
 function line() {
-    if(counter > 50) {
+    if(counter > (timepernote / 20)) {
        clearInterval(interval);
     }
-    y = height/2 + (amplitude * Math.sin(x * 2 * Math.PI * freq));
+    y = height/2 + (vol_slider.value * Math.sin(x * 2 * Math.PI * freq * (0.5 * len)));
+    // if we multiply the x-value we’re feeding into the sine function by a larger number (as we increase notes), 
+    // we’ll get to each associated y-value faster
     ctx.lineTo(x, y);
+    ctx.strokeStyle = color_picker.value;
     ctx.stroke();
     x = x + 1
     counter++;
