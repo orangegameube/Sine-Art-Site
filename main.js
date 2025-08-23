@@ -1,6 +1,7 @@
 const input = document.getElementById('noteinput');
 const color_picker = document.getElementById('color');
 const volume = document.getElementById('vol_slider');
+const recording_toggle = document.getElementById('record');
 
 //define canvas variables
 var canvas = document.getElementById("canvas");
@@ -13,6 +14,12 @@ var interval = null;
 
 var timepernote = 0;
 var len = 0;
+
+
+
+
+var blob, recorder = null;
+var chunks = [];
 
 
 
@@ -32,12 +39,36 @@ oscillator.start();
 gainNode.gain.value = 0;
 
 
+
+
+
+
+function noteclick(buttonid) {
+    audioCtx.resume();
+    gainNode.gain.value = 0;
+    demofreq = notenames.get(buttonid)
+    oscillator.frequency.setValueAtTime(demofreq, audioCtx.currentTime)
+    gainNode.gain.setValueAtTime(20, audioCtx.currentTime)
+    gainNode.gain.setValueAtTime(0, audioCtx.currentTime+0.4)
+    input.append(buttonid)
+    console.log(input)
+}
+
+
+
+
+
+
+
 function frequency(pitch) {
     freq = pitch / 10000;
     gainNode.gain.setValueAtTime(vol_slider.value, audioCtx.currentTime);
     setting = setInterval(() => {gainNode.gain.value = vol_slider.value}, 1);
     oscillator.frequency.setValueAtTime(pitch, audioCtx.currentTime);
-    setTimeout(() => { clearInterval(setting); gainNode.gain.value = 0; }, ((timepernote)-10));
+    setTimeout(() => { 
+        clearInterval(setting); 
+        gainNode.gain.value = 0; }, 
+        (timepernote/1.02));
 }
 
 function handle() {
@@ -113,4 +144,48 @@ function line() {
     x = x + 1
     counter++;
     //increase counter by 1 to show how long interval has been run
+}
+
+
+
+function startRecording(){
+   const canvasStream = canvas.captureStream(20); // Frame rate of canvas = 20
+   const audioDestination = audioCtx.createMediaStreamDestination();
+   gainNode.connect(audioDestination);
+   const combinedStream = new MediaStream();
+   canvasStream.getVideoTracks().forEach(track => combinedStream.addTrack(track));
+   audioDestination.stream.getAudioTracks().forEach(track => combinedStream.addTrack(track));
+   recorder = new MediaRecorder(combinedStream, { mimeType: 'video/webm' });
+   
+   recorder.ondataavailable = e => {
+    if (e.data.size > 0) {
+        chunks.push(e.data);
+    }
+   }
+
+   recorder.onstop = () => {
+    const blob = new Blob(chunks, {type: 'video/webm'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'recording.webm';
+    a.click();
+    URL.revokeObjectURL(url);
+   }
+
+   recorder.start();
+}
+
+
+var is_recording = false;
+
+function toggle() {
+   is_recording = !is_recording; 
+   if(is_recording){
+       recording_toggle.innerHTML = "Stop Recording";
+       startRecording(); 
+   } else {
+       recording_toggle.innerHTML = "Start Recording";
+       recorder.stop();
+   }
 }

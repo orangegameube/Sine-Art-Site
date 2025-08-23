@@ -1,6 +1,43 @@
+
+
+
+#welcome{
+    text-align: center;
+    font-size: 36px;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 20px;
+}
+
 #canvas {
    border: 5px solid black;
    height: 500px;
    width: 900px;
    margin-bottom: 2em;
+}
+
+#canvasdiv{
+    text-align:center;
+}
+
+#settings{
+    text-align: center;
+}
+
+#button_container{
+    margin-top: 20px;
+    text-align:center;
+}
+
+.notebutton{
+    color:white;
+    background-color: cadetblue;
+    border: none;
+    border-radius: 10%;
+    padding: 25px 25px;
+    margin: 20px;
+    font-size: 32px;
+}
+
+.notebutton:hover{
+    background-color: rgb(90, 125, 125)
 }
