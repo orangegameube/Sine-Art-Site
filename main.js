@@ -2,6 +2,7 @@ const input = document.getElementById('noteinput');
 const color_picker = document.getElementById('color');
 const volume = document.getElementById('vol_slider');
 const recording_toggle = document.getElementById('record');
+const lw = document.getElementById('linewidth');
 
 //define canvas variables
 var canvas = document.getElementById("canvas");
@@ -153,6 +154,7 @@ function line() {
     // we’ll get to each associated y-value faster
     ctx.lineTo(x, y);
     ctx.strokeStyle = color_picker.value;
+    ctx.lineWidth = (lw.value / 1000);
     ctx.stroke();
     x = x + 1
     counter++;
